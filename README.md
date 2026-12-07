@@ -24,7 +24,13 @@ go get github.com/starkbank/ecdsa-go/v2
 
 ### Curves
 
-We currently support `secp256k1` and `prime256v1` (P-256), but you can add more curves to the project. You just need to use the `curve.Add()` function.
+We currently support three curves, each with its default hash when none is passed to `Sign` or `Verify` (an explicit hash always wins):
+
+- `secp256k1`: SHA-256
+- `prime256v1` (P-256): SHA-256
+- `secp384r1` (P-384): SHA-384
+
+You can add more curves to the project. You just need to use the `curve.Add()` function.
 
 ### Speed
 
