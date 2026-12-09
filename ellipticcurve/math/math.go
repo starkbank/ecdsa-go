@@ -4,7 +4,7 @@ import (
 	"math/big"
 	"sync"
 
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/point"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/point"
 )
 
 // one is a shared read-only *big.Int used for "is this value 1?" comparisons.

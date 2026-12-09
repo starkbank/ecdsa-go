@@ -10,8 +10,8 @@ import (
 	"fmt"
 	"math/big"
 
-	ecmath "github.com/starkbank/ecdsa-go/v2/ellipticcurve/math"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/point"
+	ecmath "github.com/starkbank/ecdsa-go/v3/ellipticcurve/math"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/point"
 )
 
 type CurveFp struct {
