@@ -3,9 +3,9 @@ package tests
 import (
 	"testing"
 
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/curve"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/privatekey"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/publickey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/curve"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/privatekey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/publickey"
 )
 
 func TestCompPubKeyBatch(t *testing.T) {

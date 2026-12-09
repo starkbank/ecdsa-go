@@ -19,12 +19,18 @@ starkbank-ecdsa includes the following security features:
 To install StarkBank's ECDSA-Go, run:
 
 ```sh
-go get github.com/starkbank/ecdsa-go/v2
+go get github.com/starkbank/ecdsa-go/v3
 ```
 
 ### Curves
 
-We currently support `secp256k1` and `prime256v1` (P-256), but you can add more curves to the project. You just need to use the `curve.Add()` function.
+We currently support three curves, each with its default hash when none is passed to `Sign` or `Verify` (an explicit hash always wins):
+
+- `secp256k1`: SHA-256
+- `prime256v1` (P-256): SHA-256
+- `secp384r1` (P-384): SHA-384
+
+You can add more curves to the project. You just need to use the `curve.Add()` function.
 
 ### Speed
 
@@ -45,20 +51,15 @@ package main
 
 import (
 	"fmt"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/ecdsa"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/privatekey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/ecdsa"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/privatekey"
+	"os"
 )
 
 func main() {
-	// Generate privateKey from PEM string
-	privateKey := privatekey.FromPem(`-----BEGIN EC PARAMETERS-----
-BgUrgQQACg==
------END EC PARAMETERS-----
------BEGIN EC PRIVATE KEY-----
-MHQCAQEEIODvZuS34wFbt0X53+P5EnSj6tMjfVK01dD1dgDH02RzoAcGBSuBBAAK
-oUQDQgAE/nvHu/SQQaos9TUljQsUuKI15Zr5SabPrbwtbfT/408rkVVzq8vAisbB
-RmpeRREXj5aog/Mq8RrdYy75W9q/Ig==
------END EC PRIVATE KEY-----`)
+	// Read the private key you registered with Stark Bank from its PEM file
+	privateKeyPem, _ := os.ReadFile("privateKey.pem")
+	privateKey := privatekey.FromPem(string(privateKeyPem))
 
 	message := `
     "transfers": [
@@ -93,9 +94,9 @@ package main
 
 import (
 	"fmt"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/curve"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/ecdsa"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/privatekey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/curve"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/ecdsa"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/privatekey"
 )
 
 func main() {
@@ -122,8 +123,8 @@ package main
 
 import (
 	"fmt"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/curve"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/publickey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/curve"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/publickey"
 )
 
 func main() {
@@ -159,8 +160,8 @@ package main
 
 import (
 	"fmt"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/curve"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/privatekey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/curve"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/privatekey"
 )
 
 func main() {
@@ -179,7 +180,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/publickey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/publickey"
 )
 
 func main() {
@@ -212,9 +213,9 @@ package main
 
 import (
 	"fmt"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/ecdsa"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/publickey"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/signature"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/ecdsa"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/publickey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/signature"
 	"os"
 )
 
@@ -250,7 +251,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/signature"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/signature"
 	"os"
 )
 

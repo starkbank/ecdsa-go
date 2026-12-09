@@ -6,14 +6,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/curve"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/ecdsa"
-	ecmath "github.com/starkbank/ecdsa-go/v2/ellipticcurve/math"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/point"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/privatekey"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/publickey"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/signature"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/utils"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/curve"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/ecdsa"
+	ecmath "github.com/starkbank/ecdsa-go/v3/ellipticcurve/math"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/point"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/privatekey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/publickey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/signature"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/utils"
 )
 
 // ===================== Prime256v1 Public Key Derivation Tests =====================
