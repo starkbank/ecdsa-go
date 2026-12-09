@@ -53,18 +53,13 @@ import (
 	"fmt"
 	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/ecdsa"
 	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/privatekey"
+	"os"
 )
 
 func main() {
-	// Generate privateKey from PEM string
-	privateKey := privatekey.FromPem(`-----BEGIN EC PARAMETERS-----
-BgUrgQQACg==
------END EC PARAMETERS-----
------BEGIN EC PRIVATE KEY-----
-MHQCAQEEIODvZuS34wFbt0X53+P5EnSj6tMjfVK01dD1dgDH02RzoAcGBSuBBAAK
-oUQDQgAE/nvHu/SQQaos9TUljQsUuKI15Zr5SabPrbwtbfT/408rkVVzq8vAisbB
-RmpeRREXj5aog/Mq8RrdYy75W9q/Ig==
------END EC PRIVATE KEY-----`)
+	// Read the private key you registered with Stark Bank from its PEM file
+	privateKeyPem, _ := os.ReadFile("privateKey.pem")
+	privateKey := privatekey.FromPem(string(privateKeyPem))
 
 	message := `
     "transfers": [
