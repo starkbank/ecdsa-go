@@ -58,7 +58,10 @@ import (
 
 func main() {
 	// Read the private key you registered with Stark Bank from its PEM file
-	privateKeyPem, _ := os.ReadFile("privateKey.pem")
+	privateKeyPem, err := os.ReadFile("privateKey.pem")
+	if err != nil {
+		panic(err)
+	}
 	privateKey := privatekey.FromPem(string(privateKeyPem))
 
 	message := `

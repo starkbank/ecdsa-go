@@ -134,7 +134,8 @@ func TestP384ExplicitSha256(t *testing.T) {
 	}
 }
 
-// S8
+// S8: verifies the RFC 6979 A.2.6 signatures; the deterministic nonce is not
+// reproduced because Sign draws its nonce from crypto/rand.
 func TestP384Rfc6979Vectors(t *testing.T) {
 	key := privatekey.New(curve.Secp384r1, p384Hex(p384RfcX))
 	pub := key.PublicKey()

@@ -112,9 +112,12 @@ func Verify(message string, sig signature.Signature, publicKey *publickey.Public
 	return new(big.Int).Mod(v.X, curve.N).Cmp(r) == 0
 }
 
+// Unexported so callers cannot mutate the OID that selects the default hash.
+var secp384r1Oid = []int64{1, 3, 132, 0, 34}
+
 // defaultHash is SHA-256 except on secp384r1 (OID 1.3.132.0.34), which uses SHA-384.
 func defaultHash(c curve.CurveFp) utils.HashFunc {
-	if curve.IsOidEqual(c.Oid, curve.Secp384r1.Oid) {
+	if curve.IsOidEqual(c.Oid, secp384r1Oid) {
 		return sha512.New384
 	}
 	return utils.Sha256
