@@ -24,7 +24,13 @@ go get github.com/starkbank/ecdsa-go/v2
 
 ### Curves
 
-We currently support `secp256k1` and `prime256v1` (P-256), but you can add more curves to the project. You just need to use the `curve.Add()` function.
+We currently support three curves, each with its default hash when none is passed to `Sign` or `Verify` (an explicit hash always wins):
+
+- `secp256k1`: SHA-256
+- `prime256v1` (P-256): SHA-256
+- `secp384r1` (P-384): SHA-384
+
+You can add more curves to the project. You just need to use the `curve.Add()` function.
 
 ### Speed
 
@@ -47,18 +53,16 @@ import (
 	"fmt"
 	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/ecdsa"
 	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/privatekey"
+	"os"
 )
 
 func main() {
-	// Generate privateKey from PEM string
-	privateKey := privatekey.FromPem(`-----BEGIN EC PARAMETERS-----
-BgUrgQQACg==
------END EC PARAMETERS-----
------BEGIN EC PRIVATE KEY-----
-MHQCAQEEIODvZuS34wFbt0X53+P5EnSj6tMjfVK01dD1dgDH02RzoAcGBSuBBAAK
-oUQDQgAE/nvHu/SQQaos9TUljQsUuKI15Zr5SabPrbwtbfT/408rkVVzq8vAisbB
-RmpeRREXj5aog/Mq8RrdYy75W9q/Ig==
------END EC PRIVATE KEY-----`)
+	// Read the private key you registered with Stark Bank from its PEM file
+	privateKeyPem, err := os.ReadFile("privateKey.pem")
+	if err != nil {
+		panic(err)
+	}
+	privateKey := privatekey.FromPem(string(privateKeyPem))
 
 	message := `
     "transfers": [

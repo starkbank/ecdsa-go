@@ -1,8 +1,10 @@
 package ecdsa
 
 import (
+	"crypto/sha512"
 	"math/big"
 
+	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/curve"
 	ecmath "github.com/starkbank/ecdsa-go/v2/ellipticcurve/math"
 	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/privatekey"
 	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/publickey"
@@ -11,7 +13,7 @@ import (
 )
 
 func Sign(message string, privateKey *privatekey.PrivateKey, hashfunc ...utils.HashFunc) signature.Signature {
-	hf := utils.HashFunc(utils.Sha256)
+	hf := defaultHash(privateKey.Curve)
 	if len(hashfunc) > 0 {
 		hf = hashfunc[0]
 	}
@@ -67,7 +69,7 @@ func Sign(message string, privateKey *privatekey.PrivateKey, hashfunc ...utils.H
 }
 
 func Verify(message string, sig signature.Signature, publicKey *publickey.PublicKey, hashfunc ...utils.HashFunc) bool {
-	hf := utils.HashFunc(utils.Sha256)
+	hf := defaultHash(publicKey.Curve)
 	if len(hashfunc) > 0 {
 		hf = hashfunc[0]
 	}
@@ -108,4 +110,15 @@ func Verify(message string, sig signature.Signature, publicKey *publickey.Public
 		return false
 	}
 	return new(big.Int).Mod(v.X, curve.N).Cmp(r) == 0
+}
+
+// Unexported so callers cannot mutate the OID that selects the default hash.
+var secp384r1Oid = []int64{1, 3, 132, 0, 34}
+
+// defaultHash is SHA-256 except on secp384r1 (OID 1.3.132.0.34), which uses SHA-384.
+func defaultHash(c curve.CurveFp) utils.HashFunc {
+	if curve.IsOidEqual(c.Oid, secp384r1Oid) {
+		return sha512.New384
+	}
+	return utils.Sha256
 }
