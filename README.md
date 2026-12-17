@@ -19,7 +19,7 @@ starkbank-ecdsa includes the following security features:
 To install StarkBank's ECDSA-Go, run:
 
 ```sh
-go get github.com/starkbank/ecdsa-go/v2
+go get github.com/starkbank/ecdsa-go/v3
 ```
 
 ### Curves
@@ -51,8 +51,8 @@ package main
 
 import (
 	"fmt"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/ecdsa"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/privatekey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/ecdsa"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/privatekey"
 	"os"
 )
 
@@ -97,9 +97,9 @@ package main
 
 import (
 	"fmt"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/curve"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/ecdsa"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/privatekey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/curve"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/ecdsa"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/privatekey"
 )
 
 func main() {
@@ -126,8 +126,8 @@ package main
 
 import (
 	"fmt"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/curve"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/publickey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/curve"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/publickey"
 )
 
 func main() {
@@ -163,8 +163,8 @@ package main
 
 import (
 	"fmt"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/curve"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/privatekey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/curve"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/privatekey"
 )
 
 func main() {
@@ -183,7 +183,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/publickey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/publickey"
 )
 
 func main() {
@@ -216,9 +216,9 @@ package main
 
 import (
 	"fmt"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/ecdsa"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/publickey"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/signature"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/ecdsa"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/publickey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/signature"
 	"os"
 )
 
@@ -254,7 +254,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/signature"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/signature"
 	"os"
 )
 

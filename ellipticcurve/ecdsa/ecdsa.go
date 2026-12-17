@@ -4,12 +4,12 @@ import (
 	"crypto/sha512"
 	"math/big"
 
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/curve"
-	ecmath "github.com/starkbank/ecdsa-go/v2/ellipticcurve/math"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/privatekey"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/publickey"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/signature"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/utils"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/curve"
+	ecmath "github.com/starkbank/ecdsa-go/v3/ellipticcurve/math"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/privatekey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/publickey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/signature"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/utils"
 )
 
 func Sign(message string, privateKey *privatekey.PrivateKey, hashfunc ...utils.HashFunc) signature.Signature {

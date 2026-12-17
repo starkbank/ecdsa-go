@@ -3,10 +3,10 @@ package tests
 import (
 	"testing"
 
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/curve"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/ecdsa"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/privatekey"
-	"github.com/starkbank/ecdsa-go/v2/ellipticcurve/signature"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/curve"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/ecdsa"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/privatekey"
+	"github.com/starkbank/ecdsa-go/v3/ellipticcurve/signature"
 )
 
 func TestRecoveryIdDerConversion(t *testing.T) {
